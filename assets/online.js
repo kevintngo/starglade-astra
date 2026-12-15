@@ -331,7 +331,7 @@ export class Online {
       const label = { public: 'Find match', private: 'Create room', join: 'Join room' }[mode]
       root.querySelector('[data-launch] span').textContent = label
       if (mode === 'join') {
-        for (const item of root.querySelectorAll('.pick-arena button,.pick-arena select'))
+        for (const item of root.querySelectorAll('.pick-arena button'))
           item.disabled = true
       }
       if (mode !== 'private') {
@@ -372,7 +372,7 @@ export class Online {
     const root = this.picker.root
     if (this.editing) {
       root.querySelector('[data-launch] span').textContent = 'Confirm pilot'
-      for (const el of root.querySelectorAll('.pick-arena button,.pick-arena select,#rank'))
+      for (const el of root.querySelectorAll('.pick-arena button,#rank'))
         el.disabled = true
     }
     this.lockPicks()

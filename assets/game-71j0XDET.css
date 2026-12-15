@@ -44,12 +44,12 @@
 }
 
 .z-roll .z-filters{margin:6px auto 0;display:flex;min-width:0;max-width:100%;gap:6px}
-.z-filters input,.z-filters select{width:50%;min-width:0;font:500 15px/1.3 sans-serif;padding:7px 9px;color:#fff0c3;border:1px solid #dfb36d80;border-radius:8px;background:#0a1628;color-scheme:dark;user-select:text}
+.z-filters input,.z-filters .role-choice{width:50%;min-width:0;font:500 15px/1.3 sans-serif;padding:7px 9px;color:#fff0c3;border:1px solid #dfb36d80;border-radius:8px;background:#0a1628;color-scheme:dark;user-select:text}
 .z-roll .z-roster{max-height:32vh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:52px}
 .z-roll .z-roster button[hidden]{display:none!important}
 .z-roll .z-roster.no-matches::before{content:'No matching pilots';grid-column:1/-1;text-align:center;padding:8px;color:#ffe3b7}
 .z-bio .z-faces{overscroll-behavior:contain;touch-action:pan-y}
-@media(max-height:520px){.z-roll .z-roster{max-height:26vh}.z-filters input,.z-filters select{padding:4px;font-size:13px}}
+@media(max-height:520px){.z-roll .z-roster{max-height:26vh}.z-filters input,.z-filters .role-choice{padding:4px;font-size:13px}}
 
 .z-gallery h2{padding-inline-end:40px}
 .z-gallery [data-action="arena"]{white-space:nowrap;min-height:30px}
@@ -68,7 +68,7 @@
   .z-portable .z-gallery .z-roster{grid-area:2/1;max-height:min(98px,26vh)}
   .z-portable .z-gallery .z-details{grid-area:1/2/3/3}
   .z-portable .z-gallery .z-roll{gap:4px 8px}
-  .z-portable .z-gallery .z-filters input,.z-portable .z-gallery .z-filters select{padding:3px;min-height:29px}
+  .z-portable .z-gallery .z-filters input,.z-portable .z-gallery .z-filters .role-choice{padding:3px;min-height:29px}
  }
 }
 

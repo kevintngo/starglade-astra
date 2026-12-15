@@ -1,12 +1,6 @@
+import { draftField as m, bindChoice, roleFilter, resetRoles } from './choices.js';
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./portrait-BIrRc5Aw.js","./rolldown-runtime-P3Pd_6ND.js","./three-BwUlB-bb.js","./math-BeznQeaw.js","./formation-BJ2HbTJH.js","./models-Dr93gRH9.js","./index-BUc-f9XV.js","./index-m5UqC7Ds.css"])))=>i.map(i=>d[i]);
-import{a as e,n as t,o as n,s as r,u as i}from"./formation-BJ2HbTJH.js";import{_ as a,d as o,g as s,h as c,m as l,p as u,t as d}from"./index-BUc-f9XV.js";var f={top:`M4 20V7l3-3h13l-4 4H9l-1 1v7z M13 19h6v-6`,mid:`M3 15V4h11M10 20h11V9 M4 20l6-6m4-4 6-6 M12 8l4 4-4 4-4-4z`,jungle:`M12 21C5 20 3 15 3 9c6 1 9 5 9 12Zm0 0c7-1 9-6 9-12-6 1-9 5-9 12Zm0-9L9 7l3-5 3 5z`,carry:`M20 4v13l-3 3H4l4-4h7l1-1V8z M5 11V5h6`,support:`M12 21C6 18 4 14 4 6l8-3 8 3c0 8-2 12-8 15Z M12 7v8m-4-4h8`,easy:`m12 4 3 4-3 4-3-4z M4 18l8-4 8 4`,normal:`m12 2 3 4-3 4-3-4z M4 15l8-4 8 4 M4 20l8-4 8 4`,hard:`m12 1 2.5 3L12 7 9.5 4z M4 12l8-4 8 4 M4 16.5l8-4 8 4 M4 21l8-4 8 4`,pose:`m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z`,walk:`M6 14c-2-3-2-8 1-8s3 5 2 8zm0 3h3v3H6z M15 10c-1-3-1-8 2-8s3 5 1 8zm0 3h3v3h-3z`,run:`M3 6h6m-8 6h7m-5 6h6 M12 4l9 8-9 8 3-8z`,attack:`M3 17 17 3l4 0 0 4L7 21 M6 12l6 6 M8 16l-5 5`};function p(e){return`<svg class="pick-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${f[e]}"/></svg>`}function m(e,t,n,r,i,a,o){let c=Object.keys(r),l=e=>p(e)+`<span>`+r[e]+`</span>`;e.innerHTML=`
-    ${t===`motion`?``:`<label for="${t}">${n}</label>`}
-    <button id="${t}" type="button" class="pick-trigger" role="combobox" aria-label="${n}"
-      aria-expanded="false" aria-haspopup="listbox" aria-controls="${t}-menu"></button>
-    <div id="${t}-menu" class="pick-menu" role="listbox" aria-label="${n}" hidden>
-      ${c.map(e=>`<button type="button" tabindex="-1" role="option" id="${t}-${e}" value="${e}">
-        ${l(e)}${s(`check`)}</button>`).join(``)}
-    </div>`;let u=e.querySelector(`.pick-trigger`),d=e.querySelector(`.pick-menu`),f=Array.from(d.querySelectorAll(`button`)),m={signal:o},h=0,g=``,_=0;function v(e){if(u.value!==e){u.value=e,u.innerHTML=l(e)+s(`chevron`);for(let t of f)t.setAttribute(`aria-selected`,String(t.value===e))}}function y(e){f[h].removeAttribute(`data-active`),h=Math.max(0,Math.min(e,c.length-1));let t=f[h];t.setAttribute(`data-active`,``),u.setAttribute(`aria-activedescendant`,t.id);let n=t.offsetTop,r=n+t.offsetHeight;n<d.scrollTop?d.scrollTop=n:r>d.scrollTop+d.clientHeight&&(d.scrollTop=r-d.clientHeight)}function b(){u.focus({preventScroll:!0}),u.setAttribute(`aria-expanded`,`true`),d.hidden=!1,y(f.findIndex(e=>e.value===u.value))}function x(){d.hidden||(d.hidden=!0,u.setAttribute(`aria-expanded`,`false`),u.removeAttribute(`aria-activedescendant`),g=``)}function S(e){x(),v(c[e]),a(c[e])}return v(i),u.addEventListener(`click`,()=>d.hidden?b():x(),m),f.forEach((e,t)=>{e.addEventListener(`pointermove`,e=>{e.pointerType===`mouse`&&t!==h&&y(t)},m),e.addEventListener(`click`,()=>{S(t),u.focus({preventScroll:!0})},m)}),d.addEventListener(`pointerdown`,e=>e.preventDefault(),m),u.addEventListener(`keydown`,e=>{if(e.key===`Escape`&&d.hidden)return;if(e.stopPropagation(),e.key===`Tab`){d.hidden||S(h);return}if(e.metaKey||e.ctrlKey)return;let t=e.key;if(t===`Enter`||t===` `)e.preventDefault(),e.repeat||(d.hidden?u:f[h]).click();else if(t===`Escape`)e.preventDefault(),x();else if([`ArrowDown`,`ArrowUp`,`Home`,`End`].includes(t)){e.preventDefault();let n=d.hidden;n&&b(),t===`Home`||t===`End`?y(t===`Home`?0:f.length-1):n||y(h+(t===`ArrowDown`?1:-1))}else if(!e.altKey&&t.length===1){e.preventDefault(),d.hidden&&b();let n=t.toLowerCase();g=e.timeStamp-_<650&&g!==n?g+n:n,_=e.timeStamp;for(let e=0;e<c.length;e++){let t=(h+e+Number(g.length===1))%c.length;if(r[c[t]].toLowerCase().startsWith(g)){y(t);break}}}},m),document.addEventListener(`pointerdown`,t=>{e.contains(t.target)||x()},m),u.addEventListener(`blur`,x,m),window.addEventListener(`blur`,x,m),window.addEventListener(`resize`,x,m),v}var h={pose:`Idle`,walk:`Walk`,run:`Run`,attack:`Attack`},g={top:`Upper lane`,mid:`Crossing`,jungle:`Gardens`,carry:`Lower carry`,support:`Lower support`},_={easy:`Easy`,normal:`Normal`,hard:`Hard`},v={sola:`Dawn lancer`,vesk:`Emberwright`,kiri:`Storm scout`,orro:`Bell keeper`,vela:`Eclipse weaver`,pip:`Siege engineer`,rook:`Star navigator`,ossa:`Temple guard`,luma:`Shinobi medic`,nix:`Spire prowler`},y={sola:`Glide over a low wall and spend the stored sunlight on your next strike.`,vesk:`Leap into a crowd, stun the front line and hold your ground behind a shield of embers.`,kiri:`Send a gust around a corner, then vault the wall to finish the chase.`,orro:`Drop a sky bell into the lane, then spread your wings and sweep over a wall.`,vela:`Draw enemies into orbit and catch them on the return of your ring.`,pip:`Trap a narrow path and close the escape route with a barrage of flares.`,rook:`Find hidden enemies, then draw a line through their ranks from a safe distance.`,ossa:`Lead the charge with twin drums. Shield your squad while they catch up.`,luma:`Bind enemies with silk and send paper swallows to heal your team.`,nix:`Slip across rooftops, vanish under a veil and single out a rival.`},b=e=>`./art/start/${e}.webp`;
+import{a as e,n as t,o as n,s as r,u as i}from"./formation-BJ2HbTJH.js";import{_ as a,d as o,g as s,h as c,m as l,p as u,t as d}from"./index-BUc-f9XV.js";var h={pose:`Idle`,walk:`Walk`,run:`Run`,attack:`Attack`},g={top:`Upper lane`,mid:`Crossing`,jungle:`Gardens`,carry:`Lower carry`,support:`Lower support`},_={easy:`Easy`,normal:`Normal`,hard:`Hard`},v={sola:`Dawn lancer`,vesk:`Emberwright`,kiri:`Storm scout`,orro:`Bell keeper`,vela:`Eclipse weaver`,pip:`Siege engineer`,rook:`Star navigator`,ossa:`Temple guard`,luma:`Shinobi medic`,nix:`Spire prowler`},y={sola:`Glide over a low wall and spend the stored sunlight on your next strike.`,vesk:`Leap into a crowd, stun the front line and hold your ground behind a shield of embers.`,kiri:`Send a gust around a corner, then vault the wall to finish the chase.`,orro:`Drop a sky bell into the lane, then spread your wings and sweep over a wall.`,vela:`Draw enemies into orbit and catch them on the return of your ring.`,pip:`Trap a narrow path and close the escape route with a barrage of flares.`,rook:`Find hidden enemies, then draw a line through their ranks from a safe distance.`,ossa:`Lead the charge with twin drums. Shield your squad while they catch up.`,luma:`Bind enemies with silk and send paper swallows to heal your team.`,nix:`Slip across rooftops, vanish under a veil and single out a rival.`},b=e=>`./art/start/${e}.webp`;
 function x(e){let n=e.id&&r.includes(e.id)?e.id:`sola`,i=e.lane;return{id:n,slot:i===`bottom`?e.role===`support`?`support`:`carry`:i===`jungle`||i===`mid`||i===`top`?i:t[n],rank:e.difficulty===`easy`||e.difficulty===`hard`?e.difficulty:`normal`}}var S=class{root;options;motion=`pose`;displaySlot;displayMotion;current;preview;closed=!1;paused=!1;ticket=0;active;handlers=new AbortController;find=e=>this.root.querySelector(e);constructor(e,t,i,f=!0){this.root=e,this.options=i,this.current=x(t);this.pool=themeIndex(t?.theme);let{slot:p,rank:v}=this.current;e.innerHTML=`<div class="sky-draft">
        <div class="sky-distant" aria-hidden="true"></div>${l(20)}
        <header class="pick-head">${a(`home`,`Back to title`,`back`)}<h2><span>Choose your </span>Pilot</h2>
@@ -14,7 +8,7 @@ function x(e){let n=e.id&&r.includes(e.id)?e.id:`sola`,i=e.lane;return{id:n,slot
            <button type="button" data-arena="aster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 8 8l4 7 4-6 6 10H2ZM11 6l2-4 2 4-2 3Z"/></svg>Aster Reach</button>
            <button type="button" data-arena="palma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14V6a3 3 0 0 1 6 0m3 8V6a3 3 0 0 1 6 0M5 8h9m-9 4h9M2 16q2 2 5 0t5 0 5 0 5 0M2 20q2 2 5 0t5 0 5 0 5 0"/></svg>Hotel Palma</button>
            <button type="button" data-arena="jackpot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l5-6h10l5 6-10 12zM2 9h20M12 3L8 9l4 12 4-12z"/></svg>Jackpot City</button>
-           <select aria-label="Level theme"><option value="aster">Aster Reach</option><option value="palma">Hotel Palma</option><option value="jackpot">Jackpot City</option></select>
+           <button type="button" id="theme" class="theme-choice" aria-label="Level theme"></button>
          </div>
          <div class="pick-mini"></div>
          ${u(i.muted)}</header>
@@ -32,7 +26,7 @@ function x(e){let n=e.id&&r.includes(e.id)?e.id:`sola`,i=e.lane;return{id:n,slot
          <section class="pick-browser" aria-label="Pilot roster">
           <div class="roster-filter">
            <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" enterkeyhint="search" aria-label="Find a pilot or skin" placeholder="Search 200" spellcheck="false" autocomplete="off" maxlength="48"></label>
-           <select aria-label="Filter by position"><option value="">All roles</option><option value="top">Upper lane</option><option value="mid">Crossing</option><option value="jungle">Gardens</option><option value="carry">Carry</option><option value="support">Support</option></select>
+           <button type="button" class="role-choice" id="draft-role" aria-label="Filter by position"></button>
           </div>
           <nav class="pick-list" aria-label="Pilots"></nav>
           <div class="roster-pages"><button type="button" class="roster-prev" aria-label="Previous pilots">‹</button><span class="roster-count"></span><output aria-live="polite"></output><button type="button" class="roster-next" aria-label="Next pilots">›</button></div>
@@ -134,7 +128,7 @@ function showArena(draft) {
   draft.find('.sky-draft').classList.toggle('jackpot', pool === 2);
   for (const option of draft.root.querySelectorAll('[data-arena]'))
     option.setAttribute('aria-pressed', String(option.dataset.arena === themeKey(pool)));
-  draft.find('.pick-arena select').value = themeKey(pool);
+  draft.displayTheme(themeKey(pool));
   draft.show(draft.current.id, true);
 }
 function setupArena(draft, events) {
@@ -145,7 +139,8 @@ function setupArena(draft, events) {
     showArena(draft);
   }
   options.addEventListener('click', (event) => change(event.target.closest('button')?.dataset.arena), events);
-  options.addEventListener('change', (event) => change(event.target.value), events);
+  const themes = Object.fromEntries([...options.querySelectorAll('[data-arena]')].map(tab => [tab.dataset.arena, tab.textContent]));
+  draft.displayTheme = bindChoice(options.querySelector('#theme'), themes, themeKey(draft.pool), change, events.signal);
   showArena(draft);
 }
 
@@ -171,7 +166,7 @@ function pilotLookup(phrase){
 // A page is sized to the available space. Only visible cards own an image.
 function pilotBrowser(draft,events){
   const browser=draft.find(".pick-browser"),list=draft.find(".pick-list");
-  const field=browser.querySelector("input"),role=browser.querySelector("select");
+  const field=browser.querySelector("input"),role=browser.querySelector(".role-choice");
   const count=browser.querySelector("output"),back=browser.querySelector(".roster-prev"),next=browser.querySelector(".roster-next");
   let page=0,all=r,limit=20,cols=5,rows=4,signature="",start;
   function paint(){
@@ -198,7 +193,7 @@ function pilotBrowser(draft,events){
         }));
       }else{
         const empty=document.createElement("button");empty.type="button";empty.className="empty-pilots";
-        empty.textContent="No matches · Clear filters";empty.onclick=()=>{field.value=role.value="";filter();field.focus()};
+        empty.textContent="No matches · Clear filters";empty.onclick=()=>{field.value="";resetRoles(role);filter();field.focus()};
         list.replaceChildren(empty);
       }
     }
@@ -239,13 +234,13 @@ function pilotBrowser(draft,events){
       page=Math.floor(i/limit);paint();draft.show(all[i]);
     }
   };
-  field.addEventListener("input",filter,events);role.addEventListener("change",filter,events);
+  field.addEventListener("input",filter,events);roleFilter(role,filter,events.signal);
   field.addEventListener("keydown",ev=>{
     ev.stopPropagation();
     if(ev.key==="Escape"){ev.preventDefault();field.value="";filter();field.blur()}
     if(ev.key==="Enter"&&all.length){ev.preventDefault();field.blur();draft.show(all[page*limit]);list.querySelector("[aria-pressed=true]")?.focus({preventScroll:true})}
   },events);
-  role.addEventListener("keydown",e=>e.stopPropagation(),events);
+
   back.addEventListener("click",()=>{page--;paint()},events);
   next.addEventListener("click",()=>{page++;paint()},events);
   list.addEventListener("touchstart",e=>{start=e.touches.length===1?e.touches[0]:null},events);

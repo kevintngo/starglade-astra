@@ -1,0 +1,387 @@
+/* The same gold rim, selection marks and map colors carry through the draft and pause screen. */
+.sg-choice,
+.sg-list {
+  --trim: #eac786;
+  --accent: #83f2f6;
+  --glaze: #174a61;
+  --plate: #0d2036;
+  --edge: #c39f65;
+}
+.palma .sg-choice,
+.sg-list[data-theme='palma'] {
+  --accent: #85ffe0;
+  --glaze: #12605b;
+  --plate: #092533;
+  --edge: #8bcac3;
+}
+.jackpot .sg-choice,
+.sg-list[data-theme='jackpot'] {
+  --accent: #ffda93;
+  --glaze: #743452;
+  --plate: #231932;
+  --edge: #e1a56c;
+}
+#launch .sg-choice,
+#deck .sg-choice {
+  touch-action: manipulation;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  white-space: nowrap;
+}
+#launch .sg-choice svg,
+#deck .sg-choice svg {
+  flex: none;
+  pointer-events: none;
+  stroke: currentColor;
+  fill: none;
+}
+#launch .sg-choice:focus-visible,
+#deck .sg-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#launch .sg-choice:disabled,
+#deck .sg-choice:disabled {
+  cursor: default;
+  opacity: 0.85;
+  box-shadow: none;
+}
+#launch .sg-choice .choice-lock,
+#launch .sg-choice:disabled .choice-chevron,
+#deck .sg-choice .choice-lock,
+.sg-choice .choice-short {
+  display: none;
+}
+#launch .sg-choice:disabled .choice-lock {
+  display: block;
+  color: var(--trim);
+  width: 1em;
+  height: 1em;
+  margin-left: auto;
+}
+#launch .roster-filter .role-choice,
+#deck .z-filters .role-choice {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(5px, 0.58vw, 10px);
+  padding-inline: clamp(6px, 0.72vw, 12px);
+  container: role-choice / inline-size;
+  line-height: 1.1;
+  font-weight: 590;
+  border: 1px solid var(--line, #d3b27c99);
+  color: #ffebba;
+  background: linear-gradient(115deg, #659aca16, transparent 73%), var(--plate);
+  box-shadow:
+    inset 0 0 0 2px #0312227d,
+    inset 0 3px 0 #e5effa14,
+    0 2px 7px #020a164f;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+#launch .roster-filter .role-choice {
+  width: 42%;
+  flex-shrink: 0;
+}
+#deck .z-filters .role-choice {
+  font-family: 'Starglade Sans', system-ui, sans-serif;
+  min-height: 36px;
+}
+#launch .roster-filter .role-choice .pick-mark,
+#deck .z-filters .role-choice .pick-mark {
+  display: block;
+  height: 1.15em;
+  width: 1.15em;
+  color: var(--trim);
+  stroke-width: 1.8;
+}
+#launch .pick-arena .theme-choice {
+  color: var(--accent);
+  gap: 6px;
+  min-height: 36px;
+  min-width: 132px;
+  padding: 6px 11px;
+  font:
+    600 14px/1 'Starglade Sans',
+    system-ui,
+    sans-serif;
+  background: linear-gradient(120deg, #34617b42, transparent), var(--plate);
+}
+#launch .pick-arena .theme-choice .pick-mark {
+  color: var(--trim);
+  height: 18px;
+  width: 18px;
+}
+#launch .sg-choice .choice-chevron,
+#deck .sg-choice .choice-chevron {
+  display: block;
+  width: 1em;
+  height: 1em;
+  margin-left: auto;
+  color: var(--trim);
+  stroke-width: 2.2;
+  transition: transform 0.15s;
+}
+#launch .sg-choice[aria-expanded='true'] .choice-chevron,
+#deck .sg-choice[aria-expanded='true'] .choice-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+#launch .sg-choice:enabled:is(:hover, [aria-expanded='true']),
+#deck .sg-choice:enabled:is(:hover, [aria-expanded='true']) {
+  border-color: var(--trim);
+  box-shadow:
+    inset 0 0 0 2px #071525,
+    inset 0 -10px 22px var(--glaze),
+    0 0 14px #5ca9dc30;
+}
+#launch .pick-arena:has(.theme-choice[aria-expanded='true']) {
+  border-color: var(--gold);
+}
+#launch .sg-choice[aria-expanded='true'] .pick-mark,
+#deck .sg-choice[aria-expanded='true'] .pick-mark {
+  color: var(--accent);
+}
+@container role-choice (width < 7.4em) {
+  #launch .roster-filter .role-choice .pick-mark,
+  #deck .z-filters .role-choice .pick-mark {
+    display: none;
+  }
+}
+@container role-choice (width < 5.8em) {
+  .role-choice .choice-text {
+    display: none;
+  }
+  .role-choice .choice-short {
+    display: block;
+  }
+}
+@media (max-width: 420px), (max-height: 590px) {
+  #launch .pick-arena .theme-choice {
+    min-width: 115px;
+    min-height: 34px;
+    gap: 4px;
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  #launch .pick-arena .theme-choice .pick-mark {
+    width: 15px;
+    height: 15px;
+  }
+  #launch .roster-filter .role-choice,
+  #deck .z-filters .role-choice {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  #deck .z-filters .role-choice {
+    min-height: 32px;
+  }
+}
+@media (max-width: 374px), (max-height: 590px) and (max-width: 655px) {
+  #launch .pick-arena .theme-choice {
+    min-width: 94px;
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #launch .pick-arena .theme-choice .pick-mark {
+    display: none;
+  }
+  #launch .roster-filter .role-choice {
+    padding-inline: 4px;
+    gap: 2px;
+    width: max(44%, 67px);
+  }
+  #launch .roster-filter .role-choice .choice-chevron {
+    width: 11px;
+    height: 11px;
+  }
+}
+@media (max-width: 355px) and (max-height: 746px) {
+  #launch .pick-head .pick-mini .pick-trigger {
+    width: 76px;
+    font-size: 13px;
+    gap: 2px;
+  }
+}
+
+/* Popups are positioned in viewport pixels, independent of the HUD scale. */
+.sg-list {
+  --panel-size: 197px;
+  --rise: -4px;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 21000;
+  isolation: isolate;
+  margin: 0;
+  padding: 6px;
+  width: min(calc(100vw - 18px), max(var(--panel-size), var(--trigger-width)));
+  font:
+    550 clamp(16px, 1.26vw, 19px)/1.18 'Starglade Sans',
+    system-ui,
+    sans-serif;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(145deg, #42688c30, transparent 48%, #0003) padding-box,
+    linear-gradient(var(--plate), var(--plate)) padding-box,
+    linear-gradient(131deg, #ffe7ad, var(--edge) 30%, #806540 55%, #f0d6a4 81%, var(--edge)) border-box;
+  box-shadow:
+    inset 0 0 0 3px #031122,
+    inset 0 0 0 4px #fbe4b022,
+    0 2px 6px #01061799,
+    0 13px 38px #010915bf;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) var(--plate);
+  scroll-padding: 6px;
+  touch-action: pan-y;
+  pointer-events: auto;
+  user-select: none;
+}
+.sg-list[data-side='up'] {
+  --rise: 4px;
+}
+.sg-list[data-field='rank'] {
+  --panel-size: 163px;
+}
+.sg-list[data-field='motion'] {
+  --panel-size: 154px;
+}
+.sg-list[data-field='theme'] {
+  --panel-size: 240px;
+}
+.sg-list [role='option'] {
+  --tint: transparent;
+  position: relative;
+  box-sizing: border-box;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  white-space: nowrap;
+  gap: 11px;
+  width: 100%;
+  min-height: clamp(44px, 5.15vh, 57px);
+  padding: 7px 12px;
+  margin: 0;
+  font: inherit;
+  letter-spacing: 0;
+  color: #e5effa;
+  background: var(--tint);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.sg-list [role='option'] + [role='option']::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  inset: 0 10px auto;
+  background: linear-gradient(90deg, #e5f3ff0d, #e5f3ff24, #e5f3ff08);
+}
+.sg-list svg {
+  color: var(--trim);
+  width: 1.22em;
+  height: 1.22em;
+  flex: none;
+  pointer-events: none;
+}
+.sg-list .choice-check {
+  margin-left: auto;
+  width: 1.08em;
+  height: 1.08em;
+  color: var(--accent);
+  stroke-width: 2.5;
+  visibility: hidden;
+}
+.sg-list [data-active] {
+  --tint: #ffffff15;
+  color: #fff;
+}
+.sg-list [aria-selected='true'] {
+  --tint: linear-gradient(100deg, var(--glaze), #ffffff05);
+  color: #fff3d6;
+  box-shadow:
+    inset 0 0 0 1px #95ecfb45,
+    inset 3px 0 var(--accent);
+  font-weight: 650;
+}
+.sg-list [aria-selected='true'] svg {
+  color: var(--accent);
+  visibility: visible;
+}
+.sg-list [data-active]:not([aria-selected='true']) {
+  outline: 1px solid var(--edge);
+  outline-offset: -1px;
+}
+.sg-list [role='option']:active {
+  filter: brightness(1.18);
+}
+.sg-list[data-field='theme'] [role='option'] {
+  gap: 9px;
+  min-height: 58px;
+  padding-inline: 12px;
+  background:
+    linear-gradient(90deg, #061122f5 0%, #0a1828d4 50%, #0d163550 75%, #061429a8),
+    var(--scene) center/cover;
+  text-shadow: 0 1px 6px #000;
+}
+.sg-list[data-field='theme'] [role='option'] + [role='option'] {
+  margin-top: 4px;
+}
+.sg-list[data-field='theme'] [value='aster'] {
+  --scene: url(../art/start/sky.webp);
+}
+.sg-list[data-field='theme'] [value='palma'] {
+  --scene: url(../art/palma/terrace.webp);
+}
+.sg-list[data-field='theme'] [value='jackpot'] {
+  --scene: url(../art/jackpot/strip.webp);
+}
+.sg-list[data-field='theme'] [aria-selected='true'] {
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    inset 3px 0 var(--accent);
+}
+.sg-list[data-field='theme'] .choice-check {
+  padding: 2px;
+  border-radius: 50%;
+  background-color: #061422db;
+  box-sizing: content-box;
+}
+@media (max-height: 490px) {
+  .sg-list {
+    font-size: 15px;
+  }
+  .sg-list [role='option'] {
+    min-height: 40px;
+  }
+  .sg-list[data-field='theme'] [role='option'] {
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sg-list {
+    animation: sg-unfold 0.14s ease-out;
+  }
+  @keyframes sg-unfold {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise));
+    }
+  }
+}
+@media (forced-colors: active) {
+  .sg-list [aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
