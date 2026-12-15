@@ -1,0 +1,21 @@
+{
+	admin off
+	servers {
+		max_header_size 12KB
+		timeouts {
+			read_header 8s
+			read_body 12s
+			idle 45s
+		}
+	}
+}
+
+{$ARENA_HOST} {
+	header {
+		-Server
+		Referrer-Policy no-referrer
+		X-Content-Type-Options nosniff
+		Content-Security-Policy "frame-ancestors 'none'"
+	}
+	reverse_proxy arena:3000
+}

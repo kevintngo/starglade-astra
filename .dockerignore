@@ -1,0 +1,14 @@
+*
+!assets/
+!art/
+!server/
+!package.json
+!package-lock.json
+!favicon.ico
+!favicon.svg
+!index.html
+!play.webmanifest
+!site-index.json
+!starglade.jpg
+!sw.js
+!third-party.txt

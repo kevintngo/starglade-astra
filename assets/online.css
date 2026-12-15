@@ -1,0 +1,731 @@
+/* Guest play shares the title and pilot select typography. */
+.net-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.5vw, 24px);
+}
+#launch .net-options .sky-quiet {
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+#launch .net-options .net-play {
+  color: #acfbff;
+}
+#launch .net-options .net-play svg {
+  color: #a6f3f8;
+}
+#launch .pick-list [data-pilot]:disabled {
+  opacity: 0.4;
+  filter: grayscale(0.7);
+  cursor: default;
+}
+#launch [data-launch]:disabled {
+  filter: grayscale();
+  opacity: 0.6;
+  cursor: default;
+}
+.net-type {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  font:
+    600 clamp(14px, 1.25vw, 20px)/1 'Starglade Sans',
+    sans-serif;
+  color: #b1f7fd;
+  white-space: nowrap;
+}
+.net-type svg,
+#net-dialog svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+#net-dialog {
+  --gold: #efd19d;
+  --paper: #fffaec;
+  --glow: #aaf5fc;
+  --pale: #bad0e1;
+  --line: #b0dcfb36;
+  --accent: 50, 140, 168;
+  --serif: 'Starglade Spectral', Georgia, serif;
+  color: var(--paper);
+  font:
+    500 17px/1.3 'Starglade Sans',
+    system-ui,
+    sans-serif;
+  border: 1px solid #e6cb909c;
+  border-radius: 17px;
+  padding: 0;
+  width: min(490px, calc(100vw - 26px));
+  margin: auto;
+  position: fixed;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background:
+    radial-gradient(90% 55% at 84% -12%, rgba(var(--accent), 0.46), transparent),
+    linear-gradient(158deg, #122c43, #08192a 55%, #07121e);
+  box-shadow:
+    0 18px 86px #000b,
+    inset 0 0 0 4px #0c263d,
+    inset 0 0 0 5px #f5d8a120;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+#net-dialog.net-room {
+  width: min(760px, calc(100vw - 24px));
+}
+#net-dialog.net-jackpot {
+  --accent: 174, 66, 144;
+}
+#net-dialog.net-palma {
+  --accent: 8, 183, 164;
+}
+#net-dialog::backdrop {
+  background: #020b17bd;
+  backdrop-filter: blur(8px);
+}
+#net-dialog * {
+  box-sizing: border-box;
+}
+#net-dialog .net-content {
+  padding: clamp(21px, 4vw, 34px);
+}
+#net-dialog :where(h2, h3, p, ol) {
+  margin: 0;
+  padding: 0;
+}
+#net-dialog h2 {
+  font: 600 clamp(28px, 3.5vw, 38px)/1.1 var(--serif);
+  margin: 6px 0 4px;
+  letter-spacing: -0.03em;
+}
+.net-kicker {
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  font-weight: 650;
+}
+.net-info {
+  color: var(--pale);
+  font-size: 16px;
+}
+#net-dialog :is(button, input) {
+  font: inherit;
+  color: inherit;
+  padding: 8px 15px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #96cee309;
+  min-width: 0;
+  touch-action: manipulation;
+}
+#net-dialog button {
+  font-weight: 600;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#net-dialog input {
+  width: 0;
+  flex: 1;
+  color: #fff;
+  background: #010b1585;
+  font-size: 17px;
+  user-select: text;
+  letter-spacing: 0.055em;
+}
+#net-dialog input::placeholder {
+  color: #94aec4;
+}
+#net-dialog :focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+#net-dialog button:hover {
+  border-color: var(--glow);
+  background-color: #7ee0ff17;
+  filter: brightness(1.12);
+}
+#net-dialog button:active {
+  filter: brightness(0.88);
+}
+#net-dialog .net-x {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--pale);
+}
+#net-dialog .net-gold {
+  color: #192033;
+  border: 1px solid #fff4cf;
+  background: linear-gradient(#ffecb9, #e7b971);
+  box-shadow:
+    inset 0 0 0 2px #92612833,
+    0 4px 14px #0003;
+  font-weight: 720;
+}
+.net-modes {
+  display: grid;
+  gap: 10px;
+  margin: 23px 0;
+}
+#net-dialog .net-modes button {
+  gap: 18px;
+  padding: 17px;
+  text-align: left;
+  background: linear-gradient(110deg, rgba(var(--accent), 0.25), #a8e4ff07);
+  border-color: #a1dcff4f;
+}
+#net-dialog .net-modes button:hover {
+  border-color: var(--glow);
+}
+.net-modes span {
+  flex: 1;
+}
+.net-modes b {
+  display: block;
+  font: 600 22px/1.3 var(--serif);
+}
+.net-modes small {
+  display: block;
+  font-size: 16px;
+  color: var(--pale);
+  font-weight: 460;
+}
+#net-dialog .net-modes svg:first-child {
+  width: 28px;
+  height: 28px;
+  color: var(--glow);
+}
+#net-dialog [data-net='private'] svg:first-child {
+  color: var(--gold);
+}
+.net-join {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.net-join label {
+  font-size: 16px;
+  color: var(--pale);
+}
+.net-join > div {
+  display: flex;
+  gap: 10px;
+  margin-top: 7px;
+}
+#net-dialog #net-error:not(:empty) {
+  font-size: 16px;
+  color: #ffbeac;
+  margin-top: 13px;
+}
+.net-message {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 22px;
+}
+#net-dialog .net-message h2 {
+  font-size: 24px;
+  line-height: 1.24;
+}
+.net-orbit {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ffffff29;
+  border-top-color: var(--glow);
+  animation: net-spin 1s linear infinite;
+}
+.net-orbit.warning {
+  border: 2px solid var(--gold);
+  transform: rotate(45deg);
+  border-radius: 3px;
+  animation: none;
+  width: 14px;
+  height: 14px;
+}
+@keyframes net-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-orbit {
+    animation: none;
+  }
+}
+#net-dialog.net-room .net-content {
+  padding: clamp(18px, 3.4vw, 30px);
+}
+.net-room header,
+.net-share,
+.net-room footer,
+.net-side h3,
+.net-seat,
+.net-seat b {
+  display: flex;
+  align-items: center;
+}
+.net-room header,
+.net-side h3 {
+  justify-content: space-between;
+  gap: 8px;
+}
+.net-share {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 15px;
+}
+.net-share > span {
+  color: var(--pale);
+  font-size: 14px;
+}
+.net-share strong {
+  font-size: 20px;
+  letter-spacing: 0.11em;
+  user-select: all;
+}
+#net-dialog .net-share :is(button, input) {
+  grid-column: 2;
+  grid-row: 1/3;
+  color: var(--glow);
+  white-space: nowrap;
+}
+#net-dialog .net-share input {
+  width: 110px;
+}
+.net-lineup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 18px 0;
+}
+.net-side {
+  --team: #8bf1ec;
+  --shade: 90, 212, 214;
+}
+.net-side.ember {
+  --team: #ffb099;
+  --shade: 252, 144, 113;
+}
+.net-side h3 {
+  color: var(--team);
+  font: 600 21px/1.2 var(--serif);
+  padding: 0 3px 7px !important;
+}
+.net-side h3 small {
+  font:
+    560 16px 'Starglade Sans',
+    sans-serif;
+}
+.net-side ol {
+  display: grid;
+  gap: 5px;
+}
+.net-seat {
+  height: 57px;
+  gap: 10px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 7px;
+  background: linear-gradient(97deg, rgba(var(--shade), 0.19), rgba(var(--shade), 0.033));
+  border: 1px solid rgba(var(--shade), 0.29);
+}
+.net-seat img,
+.net-seat i {
+  width: 43px;
+  height: 43px;
+  object-fit: cover;
+  object-position: center 24%;
+  border-radius: 5px;
+  flex: none;
+}
+.net-seat b {
+  font-size: 17px;
+  font-weight: 650;
+  gap: 7px;
+  line-height: 1.12;
+}
+.net-seat small {
+  color: var(--pale);
+  font-size: 14px;
+}
+.net-host {
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 21px;
+}
+.net-vacant {
+  color: #9eb9ce;
+  font-size: 15px;
+  background: #0002;
+  border: 1px dashed #bfe6ff1c;
+}
+.net-vacant i {
+  display: grid;
+  place-items: center;
+  color: rgba(var(--shade), 0.5);
+  font-style: normal;
+}
+.net-me {
+  border-color: var(--team);
+}
+.net-me em {
+  font:
+    650 12px 'Starglade Sans',
+    sans-serif;
+  border: 1px solid currentColor;
+  color: var(--team);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.net-room footer {
+  gap: 8px;
+  margin-top: 18px;
+}
+.net-room footer button:first-child {
+  margin-right: auto;
+}
+#net-dialog.net-room .net-sub {
+  font-size: 16px;
+}
+#net-notice {
+  position: fixed;
+  z-index: 9999;
+  top: max(10vh, 55px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #071625ed;
+  color: #fff3d0;
+  font:
+    600 16px 'Starglade Sans',
+    system-ui;
+  padding: 10px 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 22px;
+  border: 1px solid #efd19db3;
+  box-shadow: 0 6px 20px #0004;
+}
+html[data-online]
+  :is(
+    .z-rematch,
+    .z-switch,
+    .z-difficulty,
+    [data-action='roster'],
+    [data-action^='inspect/'],
+    [data-action^='restart/']
+  ) {
+  display: none !important;
+}
+html[data-online] .z-recap footer {
+  display: flex;
+  justify-content: center;
+}
+html[data-online] .net-guest {
+  font-size: 12px;
+  white-space: nowrap;
+  color: #acf1f1;
+}
+@media (max-width: 680px) {
+  #net-dialog.net-room {
+    font-size: 15px;
+  }
+  .net-room header {
+    flex-wrap: wrap;
+  }
+  .net-share {
+    width: 100%;
+    grid-template-columns: 1fr auto;
+  }
+  .net-room .net-kicker {
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+  .net-room .net-info {
+    font-size: 15px;
+  }
+  .net-lineup {
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .net-seat {
+    position: relative;
+    gap: 6px;
+    height: 57px;
+    padding: 4px;
+  }
+  .net-seat img,
+  .net-seat i {
+    width: 30px;
+    height: 36px;
+  }
+  .net-seat b {
+    font-size: 14px;
+    line-height: 1.08;
+    display: block;
+  }
+  .net-seat small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.07;
+    margin-top: 3px;
+  }
+  .net-seat em {
+    display: block;
+    position: absolute;
+    right: 1px;
+    top: -8px;
+    background: #061c2c;
+  }
+  .net-host {
+    font-size: 15px;
+    position: absolute;
+    left: 3px;
+    bottom: 1px;
+    text-shadow: 0 1px 4px #000;
+  }
+  .net-vacant {
+    font-size: 14px;
+  }
+  .net-room footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 13px;
+  }
+  .net-room footer button:first-child {
+    margin: 0;
+  }
+  #net-dialog.net-room footer button {
+    padding: 7px;
+  }
+  .net-type {
+    font-size: 14px;
+    gap: 3px;
+  }
+  .net-type svg {
+    width: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .net-options {
+    gap: 4px;
+  }
+  #launch .net-options .sky-quiet {
+    gap: 6px;
+    font-size: 15px;
+  }
+  #net-dialog .net-modes button {
+    padding: 12px;
+    gap: 11px;
+  }
+  .net-modes b {
+    font-size: 20px;
+  }
+  .net-modes small {
+    font-size: 14px;
+  }
+  #net-dialog.net-room .net-content {
+    padding: 15px 12px;
+  }
+  .net-seat {
+    height: 61px;
+  }
+  .net-seat img,
+  .net-seat i {
+    width: 26px;
+    height: 32px;
+  }
+}
+@media (max-height: 720px) {
+  #net-dialog.net-room .net-content {
+    padding: 14px 17px;
+  }
+  .net-room h2 {
+    font-size: 26px !important;
+  }
+  .net-lineup {
+    margin: 9px 0;
+  }
+  .net-seat {
+    height: 46px;
+  }
+  .net-seat img,
+  .net-seat i {
+    height: 34px;
+    width: 32px;
+  }
+  .net-room footer {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 460px) and (max-height: 720px) {
+  .net-seat {
+    height: 56px;
+  }
+  .net-seat img,
+  .net-seat i {
+    width: 22px;
+    height: 28px;
+  }
+  #net-dialog.net-room .net-content {
+    padding: 12px 10px;
+  }
+}
+@media (max-height: 510px) and (min-width: 540px) {
+  #net-dialog .net-content {
+    padding: 16px 20px;
+  }
+  #net-dialog:not(.net-room) {
+    width: min(680px, calc(100vw - 32px));
+  }
+  #net-dialog h2 {
+    font-size: 26px;
+    margin: 0;
+  }
+  .net-kicker {
+    font-size: 13px;
+  }
+  .net-modes {
+    grid-template-columns: 1fr 1fr;
+    margin: 12px 0;
+  }
+  #net-dialog .net-modes button {
+    gap: 8px;
+    padding: 10px;
+  }
+  .net-modes b {
+    font-size: 19px;
+  }
+  .net-modes small {
+    font-size: 14px;
+  }
+  .net-join {
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .net-join > div {
+    margin-top: 0;
+    flex: 1;
+  }
+  .net-room header {
+    flex-wrap: nowrap;
+  }
+  .net-share {
+    width: auto;
+    column-gap: 9px;
+  }
+  .net-side h3 {
+    font-size: 17px;
+    padding-bottom: 4px !important;
+  }
+  .net-side ol {
+    gap: 3px;
+  }
+  .net-lineup {
+    gap: 10px;
+    margin: 5px 0;
+  }
+  .net-seat {
+    height: 34px;
+    padding: 3px;
+    gap: 6px;
+  }
+  .net-seat img,
+  .net-seat i {
+    width: 26px;
+    height: 26px;
+  }
+  .net-seat b {
+    font-size: 14px;
+  }
+  .net-seat small {
+    font-size: 12px;
+    line-height: 1;
+    margin-top: 0;
+    display: block;
+  }
+  .net-room footer {
+    display: flex;
+    gap: 6px;
+  }
+  #net-dialog.net-room footer button {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  .net-room footer button:first-child {
+    margin-right: auto;
+  }
+  .net-room .net-info {
+    font-size: 14px;
+  }
+  #net-dialog .net-share button {
+    padding: 6px 9px;
+    min-height: 38px;
+    font-size: 15px;
+  }
+}
+html[data-online] .z-table tbody th > div {
+  gap: 8px;
+  padding-left: 4px;
+}
+html[data-online] .z-table tbody th strong {
+  display: block;
+  text-align: left;
+  min-width: 0;
+  line-height: 1.12;
+}
+html[data-online] .z-table tbody th strong .net-guest {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 2px 0 0;
+  color: #c2d9e6;
+  font:
+    500 13px/1.1 'Starglade Sans',
+    system-ui;
+}
+html[data-online] .z-table tbody tr.z-me strong .net-guest {
+  color: #fff1bd;
+}
+html[data-online] .z-portable .z-table tbody th strong .net-guest {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) and (min-height: 511px) {
+  .net-room footer button:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-height: 405px) and (min-width: 540px) {
+  #net-dialog.net-room .net-content {
+    padding: 9px 14px;
+  }
+  .net-room .net-kicker {
+    font-size: 13px;
+  }
+  #net-dialog.net-room h2 {
+    font-size: 22px !important;
+  }
+  .net-room footer {
+    margin-top: 6px;
+  }
+  .net-seat {
+    height: 32px;
+  }
+}
